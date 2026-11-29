@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billiard Game Analysis — Louis Dupasquier-Meynard</title>
+  <meta name="description" content="Billiard Game Analysis, semester project. Image processing and game analysis with C, MATLAB and LabVIEW.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <main class="page project">
+
+    <a class="back" href="../index.html">Back to projects</a>
+
+    <header class="project-header">
+      <h1>Billiard Game Analysis</h1>
+      <p class="subtitle">Semester Project</p>
+    </header>
+
+    <!-- PROJECT IMAGE: assets/images/billiard-game-analysis.webp -->
+    <div class="media project-image">
+      <img src="../assets/images/billiard-game-analysis.webp" alt="Billiard Game Analysis" onerror="this.remove()">
+    </div>
+
+    <p class="description">
+      Developed a three-cushion billiards analysis system integrating C, MATLAB and LabVIEW. A LabVIEW
+      interface loads a recorded image sequence, isolates the playing surface by RGB thresholding of
+      the cloth, and tracks the red, yellow and white balls frame by frame. C and MATLAB routines
+      reconstruct each trajectory, count cushion contacts, decide whether the shot scores and compute
+      the distance travelled by each ball. MATLAB then generates a PDF score sheet with the plotted
+      trajectories. On the 275-frame test sequence shown below, the system detected three moving
+      balls and six cushion contacts.
+    </p>
+
+    <!-- PROJECT GITHUB LINK: add a button here later, e.g.
+    <p class="section"><a class="button" href="https://github.com/Louisdpsq/REPOSITORY" target="_blank" rel="noopener">GitHub</a></p>
+    -->
+
+    <section class="section" aria-labelledby="video-title">
+      <h2 id="video-title">Demonstration</h2>
+      <!-- VIDEO: assets/videos/billiard-game-analysis-demo.mp4 -->
+      <div class="media">
+        <video controls preload="metadata" playsinline>
+          <source src="../assets/videos/billiard-game-analysis-demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
