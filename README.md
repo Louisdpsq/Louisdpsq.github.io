@@ -1,4 +1,4 @@
-# Portfolio — Louis Dupasquier-Meynard
+# Portfolio — Louis Dupasquier
 
 Static website (HTML, CSS, JavaScript). No build step, no backend, no dependencies to install.
 

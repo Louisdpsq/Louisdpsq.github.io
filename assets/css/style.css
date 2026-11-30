@@ -104,6 +104,17 @@ p {
   font-weight: 400;
 }
 
+/* The PNG is cropped to the letters, so its height is the letter height.
+   0.716em is the cap height of Helvetica/Arial: the logo's letters match the
+   capitals of the surrounding text and sit on the same baseline. */
+.epfl-logo {
+  display: inline-block;
+  width: auto;
+  height: 0.716em;
+  margin: 0 0.08em;
+  vertical-align: baseline;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -162,11 +173,24 @@ p {
    Project grid
    -------------------------------------------------------------------------- */
 
+.projects-section {
+  margin-top: clamp(72px, 10vw, 120px);
+}
+
+.projects-title {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
 .projects {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 40px);
-  margin-top: clamp(72px, 10vw, 120px);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -177,7 +201,7 @@ p {
   text-decoration: none;
 }
 
-.card h2 {
+.card h3 {
   margin-top: 18px;
   font-size: 18px;
   font-weight: 500;
@@ -198,7 +222,7 @@ p {
   opacity: 0.88;
 }
 
-.card:hover h2 {
+.card:hover h3 {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
