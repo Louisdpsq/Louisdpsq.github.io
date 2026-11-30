@@ -172,8 +172,9 @@ p {
 
 .visa {
   margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
