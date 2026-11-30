@@ -321,6 +321,10 @@ p {
   line-height: 1.7;
 }
 
+.project-links {
+  margin-top: 24px;
+}
+
 .section {
   margin-top: clamp(48px, 7vw, 72px);
 }
