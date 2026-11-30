@@ -328,6 +328,16 @@ p {
   margin-top: 24px;
 }
 
+.text-links {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.text-links a {
+  text-underline-offset: 3px;
+}
+
 .section {
   margin-top: clamp(48px, 7vw, 72px);
 }
