@@ -12,7 +12,9 @@
 const PDFJS_VERSION = "4.10.38";
 const PDFJS_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/`;
 
-const ZOOM_STEPS = [0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+// 1 = the document's usual page size (A4 here) fills the viewer width.
+// Low steps let a large drawing (up to A0) fit on screen.
+const ZOOM_STEPS = [0.1, 0.15, 0.25, 0.33, 0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 const MAX_CANVAS_PIXELS = 16_000_000; // stays under mobile Safari's canvas limit
 
 let pdfjsLib = null;
@@ -67,7 +69,7 @@ class PdfViewer {
     this.zoomOutBtn = el("button", { type: "button", "aria-label": "Zoom out" }, "−");
     this.zoomLabel = el("span", { class: "pdf-zoom-level", "aria-live": "polite" }, "100%");
     this.zoomInBtn = el("button", { type: "button", "aria-label": "Zoom in" }, "+");
-    this.fitBtn = el("button", { type: "button", "aria-label": "Fit page width" }, "Fit");
+    this.fitBtn = el("button", { type: "button", "aria-label": "Fit this page to the viewer width" }, "Fit");
     zoom.append(this.zoomOutBtn, this.zoomLabel, this.zoomInBtn, this.fitBtn);
 
     const actions = el("div", { class: "pdf-group" });
@@ -91,7 +93,7 @@ class PdfViewer {
     });
     this.zoomInBtn.addEventListener("click", () => this.stepZoom(1));
     this.zoomOutBtn.addEventListener("click", () => this.stepZoom(-1));
-    this.fitBtn.addEventListener("click", () => this.setZoom(1));
+    this.fitBtn.addEventListener("click", () => this.fitCurrentPage());
     this.fullBtn.addEventListener("click", () => this.toggleFullscreen());
     this.scroller.addEventListener("scroll", () => this.onScroll(), { passive: true });
 
@@ -140,7 +142,20 @@ class PdfViewer {
       fragment.append(box);
       return { page, el: box, canvas: null, viewport, renderedScale: 0, task: null };
     });
-    this.scroller.append(fragment);
+    // Pages sit in a stack the width of the viewer: small pages are centred,
+    // large drawings overflow to the right and scroll sideways.
+    this.stack = el("div", { class: "pdf-stack" });
+    this.stack.append(fragment);
+    this.scroller.append(this.stack);
+
+    // All pages share one scale: the most common page width (A4 in the report)
+    // fits the viewer, and larger sheets keep their true size relative to it.
+    const widths = new Map();
+    for (const p of this.pages) {
+      const w = Math.round(p.viewport.width);
+      widths.set(w, (widths.get(w) || 0) + 1);
+    }
+    this.baseWidth = [...widths.entries()].sort((a, b) => b[1] - a[1])[0][0];
 
     this.observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -174,7 +189,7 @@ class PdfViewer {
   }
 
   // Size every page box for the current zoom, then re-render visible pages.
-  // At 100% each page fills the viewer width, whether portrait or landscape.
+  // At 100% an A4 page fills the viewer width; an A3 drawing is about 2× wider.
   applySizes(anchor) {
     for (const p of this.pages) {
       const scale = this.scaleFor(p);
@@ -188,8 +203,8 @@ class PdfViewer {
     for (const p of this.pages) if (p.visible) this.render(p);
   }
 
-  scaleFor(p) {
-    return (this.available * this.zoom) / p.viewport.width;
+  scaleFor() {
+    return (this.available * this.zoom) / this.baseWidth;
   }
 
   readingPosition() {
@@ -275,9 +290,20 @@ class PdfViewer {
     }
     n = Math.min(Math.max(1, n), this.pages.length);
     const style = getComputedStyle(this.scroller);
-    this.scroller.scrollTop = this.pages[n - 1].el.offsetTop - parseFloat(style.paddingTop);
+    const box = this.pages[n - 1].el;
+    this.scroller.scrollTop = box.offsetTop - parseFloat(style.paddingTop);
+    this.scroller.scrollLeft = box.offsetLeft + box.offsetWidth / 2 - this.scroller.clientWidth / 2;
     this.current = n;
     this.updateNav();
+  }
+
+  // Fit the current page's width to the viewer (100% on an A4 page,
+  // less on a large drawing so the whole sheet is visible).
+  fitCurrentPage() {
+    const p = this.pages[this.current - 1];
+    if (!p) return;
+    this.setZoom(this.baseWidth / p.viewport.width);
+    this.goTo(this.current);
   }
 
   stepZoom(direction) {
