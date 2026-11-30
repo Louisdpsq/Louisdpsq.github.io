@@ -334,8 +334,11 @@ p {
   line-height: 1.7;
 }
 
+/* The underline sits below the descenders (g, p, y) instead of crossing them. */
 .text-links a {
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  text-decoration-skip-ink: none;
 }
 
 .section {
