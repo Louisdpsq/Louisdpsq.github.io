@@ -55,7 +55,7 @@ p {
 .page {
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: clamp(56px, 10vw, 120px) var(--gutter) clamp(64px, 10vw, 120px);
+  padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(48px, 7vw, 88px);
 }
 
 /* --------------------------------------------------------------------------
@@ -120,11 +120,11 @@ p {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 40px;
+  margin-top: 24px;
 }
 
 .contact {
-  margin-top: 48px;
+  margin-top: 24px;
   font-size: 15px;
 }
 
@@ -171,7 +171,7 @@ p {
 }
 
 .visa {
-  margin-top: 28px;
+  margin-top: 8px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -181,7 +181,7 @@ p {
    -------------------------------------------------------------------------- */
 
 .projects-section {
-  margin-top: clamp(72px, 10vw, 120px);
+  margin-top: clamp(40px, 5vw, 56px);
 }
 
 .projects-title {
