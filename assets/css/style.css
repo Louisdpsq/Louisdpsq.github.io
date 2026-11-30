@@ -345,6 +345,14 @@ p {
   margin-top: clamp(48px, 7vw, 72px);
 }
 
+/* Shown whole, at its own proportions (not cropped to 16:9). */
+.certificate {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+}
+
 .section h2 {
   margin-bottom: 16px;
   font-size: 13px;
