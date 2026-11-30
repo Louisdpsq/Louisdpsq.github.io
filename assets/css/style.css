@@ -153,6 +153,13 @@ p {
   white-space: nowrap;
 }
 
+/* On narrow screens the full institution name starts on its own line. */
+@media (max-width: 700px) {
+  .institution {
+    display: block;
+  }
+}
+
 @media (max-width: 480px) {
   .links {
     gap: 8px;
