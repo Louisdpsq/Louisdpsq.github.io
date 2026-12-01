@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --bg: #FAFAFA;
+  --bg: #F5F5F7;
   --text: #111111;
   --muted: #5F5F5F;
   --line: #111111;
@@ -427,7 +427,7 @@ p {
   padding: 0 4px;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: #FFFFFF;
+  background: #F5F5F7;
   color: var(--text);
   font: inherit;
   font-size: 13px;
